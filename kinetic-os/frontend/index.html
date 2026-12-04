@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinetic OS – The Physical Product Lifecycle Operating System</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
+        </span>
+        <span>Kinetic OS<span class="brand-sub">Physical Product Lifecycle OS</span></span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Toggle navigation">&#9776;</button>
+      <nav aria-label="Primary">
+        <ul id="nav-links" class="nav-links">
+          <li><a href="index.html" class="active">Architecture &amp; Tower</a></li>
+          <li><a href="register.html">1. OCR &amp; Register</a></li>
+          <li><a href="diagnostics.html">2. AI Triage &amp; Dispatch</a></li>
+          <li><a href="technician.html">3. Field Execution</a></li>
+          <li><a href="passport.html">4. Digital Passport</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="hero-badge">Technical Project Exhibition · Full-Stack MVP (Python Flask + SQLite + Async AI Pipeline)</span>
+        <h1>Kinetic OS: The Physical Product Lifecycle Operating System</h1>
+        <p>
+          An asset-first platform uniting a persistent <strong>Digital Product Passport (DPP)</strong> with an execution layer: multi-modal AI fault triage, deterministic rate cards, 2D DataMatrix spare-part verification, Merit-Index technician dispatch, and geofenced 5-point repair closure.
+        </p>
+        <div class="hero-actions">
+          <a href="register.html" class="btn btn-white">Register via OCR</a>
+          <a href="diagnostics.html" class="btn btn-outline-white">Run AI Triage</a>
+          <a href="technician.html" class="btn btn-outline-white">Technician Portal</a>
+          <a href="passport.html" class="btn btn-outline-white">Inspect DPP Ledger</a>
+        </div>
+      </div>
+
+      <aside class="hero-panel">
+        <h3>Blueprint Architecture Implemented</h3>
+        <ul class="hero-list">
+          <li><strong>System of Record:</strong> SQLite relational schema + JSON DPP + SHA-256 tamper checksum.</li>
+          <li><strong>Non-Blocking AI:</strong> Async background worker running 5 blueprint AI/ML modules.</li>
+          <li><strong>Confidence Gate:</strong> &ge;85% High Determinism · 50–84% Probabilistic · &lt;50% L3 Escalation.</li>
+          <li><strong>Verified Field Close:</strong> 6-point telemetry, 2D DataMatrix scan, 50m GPS gate, OTP &amp; UPI.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- Live Backend KPIs -->
+    <section class="grid-5" style="margin-bottom: 1.5rem;">
+      <div class="stat-card"><div><div class="stat-label">Registered Assets</div><div class="stat-value" id="kpi-assets">0</div><div class="stat-sub">UUID + SHA-256 DPP</div></div></div>
+      <div class="stat-card"><div><div class="stat-label">Service Requests</div><div class="stat-value" id="kpi-requests">0</div><div class="stat-sub">SQLite + AI Queue</div></div></div>
+      <div class="stat-card"><div><div class="stat-label">Verified Closures</div><div class="stat-value" id="kpi-completed">0</div><div class="stat-sub">5-Point Handshake</div></div></div>
+      <div class="stat-card"><div><div class="stat-label">Active Technicians</div><div class="stat-value" id="kpi-techs">0</div><div class="stat-sub">L1–L3 IDfy Verified</div></div></div>
+      <div class="stat-card"><div><div class="stat-label">Genuine Spare Parts</div><div class="stat-value" id="kpi-parts">0</div><div class="stat-sub">2D DataMatrix Ready</div></div></div>
+    </section>
+
+    <!-- 8-Step End-to-End Workflow -->
+    <section class="card" style="margin-bottom: 1.5rem;">
+      <div class="card-header">
+        <div class="card-title">End-to-End 8-Step Workflow (Page 2 Blueprint)</div>
+        <a href="diagnostics.html" class="btn btn-soft btn-sm">Try Live Workflow →</a>
+      </div>
+      <div class="stepper">
+        <div class="step-node"><div class="step-num">Step 1</div><div class="step-label">Scan Nameplate + Symptom + Media</div></div>
+        <div class="step-node"><div class="step-num">Step 2</div><div class="step-label">Auth, Create DPP UUID &amp; Enqueue</div></div>
+        <div class="step-node"><div class="step-num">Step 3</div><div class="step-label">Async Worker Runs 5 AI Models</div></div>
+        <div class="step-node"><div class="step-num">Step 4</div><div class="step-label">Price Band, Gate &amp; Tech Match</div></div>
+        <div class="step-node"><div class="step-num">Step 5</div><div class="step-label">Approve Parts via OTP</div></div>
+        <div class="step-node"><div class="step-num">Step 6</div><div class="step-label">6-Pt Telemetry &amp; Barcode Scan</div></div>
+        <div class="step-node"><div class="step-num">Step 7</div><div class="step-label">50m GPS Gate + Final OTP + UPI</div></div>
+        <div class="step-node"><div class="step-num">Step 8</div><div class="step-label">Append DPP + WhatsApp Push</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="ai-module-card">
+          <h4>Technical Problems Addressed</h4>
+          <p>Diagnostic information asymmetry, unverified/counterfeit spare parts, lost paper invoices/warranties, and lack of tamper-evident field repair proof or repair-vs-replace thresholds.</p>
+        </div>
+        <div class="ai-module-card">
+          <h4>Simulated External Integrations (Exhibition MVP)</h4>
+          <p>Truecaller OTP auth, WhatsApp Business template log, Exotel/Twilio masked call proxy, Razorpay UPI settlement refs, IDfy technician verification, and DPDP Act 2023 erasure.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="split-layout">
+      <!-- Simulated OTP Auth & Role Switcher -->
+      <section class="card">
+        <div class="card-header"><div class="card-title">Simulated Truecaller / OTP Auth</div></div>
+        <div id="auth-result"></div>
+        <form id="otp-auth-form" class="form-grid">
+          <div class="form-group">
+            <label for="auth-role">Active Role</label>
+            <select id="auth-role" class="form-control">
+              <option value="customer">Customer (PWA)</option>
+              <option value="technician">Field Technician (Android App)</option>
+              <option value="b2b_admin">B2B / Society Admin</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="auth-phone">Registered Phone</label>
+            <input id="auth-phone" class="form-control" type="text" value="+91-9845011223" />
+          </div>
+          <button type="submit" class="btn btn-primary">Verify OTP &amp; Issue Session Token</button>
+        </form>
+
+        <div style="margin-top: 1.25rem;">
+          <div class="card-title" style="margin-bottom: 0.75rem;">WhatsApp Business Webhook Log</div>
+          <div id="whatsapp-feed" class="timeline"></div>
+        </div>
+      </section>
+
+      <!-- Live Service Requests Table -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">Live Service Requests &amp; AI Triage Ledger</div>
+          <a href="diagnostics.html" class="btn btn-primary btn-sm">+ New Triage Request</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ticket</th>
+                <th>Customer / Society</th>
+                <th>Asset</th>
+                <th>Confidence Gate</th>
+                <th>LEI Decision</th>
+                <th>Status</th>
+                <th>DPP</th>
+              </tr>
+            </thead>
+            <tbody id="home-requests-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>Kinetic OS</strong> · Full-Stack Exhibition Prototype (Flask + SQLite + Async AI Workers)</span>
+      <button id="reset-db-btn" type="button" class="btn btn-secondary btn-sm">Reset SQLite Seed Data</button>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

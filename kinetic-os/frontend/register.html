@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OCR &amp; Asset Registration · Kinetic OS</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="register">
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
+        </span>
+        <span>Kinetic OS<span class="brand-sub">Physical Product Lifecycle OS</span></span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Toggle navigation">&#9776;</button>
+      <nav aria-label="Primary">
+        <ul id="nav-links" class="nav-links">
+          <li><a href="index.html">Architecture &amp; Tower</a></li>
+          <li><a href="register.html" class="active">1. OCR &amp; Register</a></li>
+          <li><a href="diagnostics.html">2. AI Triage &amp; Dispatch</a></li>
+          <li><a href="technician.html">3. Field Execution</a></li>
+          <li><a href="passport.html">4. Digital Passport</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Step 1–2: Nameplate OCR &amp; DPP Registration</h1>
+        <p>Run simulated Donut / TrOCR extraction on an invoice or nameplate, confirm fields, and mint an Asset UUID + SHA-256 DPP.</p>
+      </div>
+      <a href="diagnostics.html" class="btn btn-soft">Next: AI Fault Triage →</a>
+    </div>
+
+    <div id="reg-feedback"></div>
+
+    <div class="split-layout">
+      <section class="card">
+        <div class="card-header"><div class="card-title">Module 3: Invoice &amp; Serial-Number OCR</div></div>
+        <div id="ocr-feedback"></div>
+        <div class="form-grid" style="margin-bottom: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border);">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ocr-file">Upload Nameplate / Invoice Photo (Optional)</label>
+              <input id="ocr-file" class="form-control" type="file" accept="image/*" />
+            </div>
+            <div class="form-group">
+              <label for="ocr-hint">Or Paste Nameplate Text Hint</label>
+              <input id="ocr-hint" class="form-control" type="text" placeholder="e.g., Samsung SAM-WF-90211 2025" />
+            </div>
+          </div>
+          <button id="run-ocr-btn" type="button" class="btn btn-soft">Run Simulated Donut / TrOCR Extraction</button>
+        </div>
+
+        <form id="asset-register-form" class="form-grid">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-user">Customer Owner</label>
+              <select id="reg-user" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="reg-society">Residential Society (Geo &amp; Grid Context)</label>
+              <select id="reg-society" class="form-control"></select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-brand">OEM Brand *</label>
+              <input id="reg-brand" class="form-control" type="text" placeholder="Daikin, LG, Samsung, Voltas" required />
+            </div>
+            <div class="form-group">
+              <label for="reg-type">Appliance Scope</label>
+              <input id="reg-type" class="form-control" type="text" value="Residential Inverter Split AC" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-model">Model *</label>
+              <input id="reg-model" class="form-control" type="text" placeholder="e.g., FTKM50TV16U (1.5 Ton)" required />
+            </div>
+            <div class="form-group">
+              <label for="reg-serial">Serial Number *</label>
+              <input id="reg-serial" class="form-control" type="text" placeholder="e.g., DKN-INV-99021" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-year">Manufacturing Year</label>
+            <input id="reg-year" class="form-control" type="number" min="2012" max="2026" value="2024" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary">Confirm Fields &amp; Issue Asset UUID + DPP</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">Registered Assets Ledger (SQLite)</div>
+          <span id="asset-count-badge" class="badge badge-blue">0 Assets</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Asset / UUID</th>
+                <th>Serial / Mfg</th>
+                <th>Owner / Society</th>
+                <th>Health</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="assets-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>Kinetic OS</strong> · Full-Stack Exhibition Prototype (Flask + SQLite + Async AI Workers)</span>
+      <button id="reset-db-btn" type="button" class="btn btn-secondary btn-sm">Reset SQLite Seed Data</button>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

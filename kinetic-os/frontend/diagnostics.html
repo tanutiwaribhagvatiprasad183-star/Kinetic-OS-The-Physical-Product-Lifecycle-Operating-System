@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Fault Triage &amp; Dispatch · Kinetic OS</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="diagnostics">
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
+        </span>
+        <span>Kinetic OS<span class="brand-sub">Physical Product Lifecycle OS</span></span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Toggle navigation">&#9776;</button>
+      <nav aria-label="Primary">
+        <ul id="nav-links" class="nav-links">
+          <li><a href="index.html">Architecture &amp; Tower</a></li>
+          <li><a href="register.html">1. OCR &amp; Register</a></li>
+          <li><a href="diagnostics.html" class="active">2. AI Triage &amp; Dispatch</a></li>
+          <li><a href="technician.html">3. Field Execution</a></li>
+          <li><a href="passport.html">4. Digital Passport</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Steps 2–5: Non-Blocking AI Triage, LEI &amp; Technician Dispatch</h1>
+        <p>Submit symptom + audio/photo for async 5-module AI inference, confidence gating, LEI decision, Merit-Index allocation, and OTP part approval.</p>
+      </div>
+      <a href="technician.html" class="btn btn-soft">Next: Field Execution →</a>
+    </div>
+
+    <div id="diag-feedback"></div>
+
+    <section class="card" style="margin-bottom: 1.5rem;">
+      <div class="card-header"><div class="card-title">Submit Diagnostic Request (Non-Blocking Async Queue)</div></div>
+      <form id="diag-form" class="form-grid">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="diag-asset">Select Registered AC Asset</label>
+            <select id="diag-asset" class="form-control" required></select>
+          </div>
+          <div class="form-group">
+            <label>Preset Exhibition Scenarios</label>
+            <div class="chip-group">
+              <button type="button" class="chip symptom-chip" data-symptom="Compressor bearing rattle & warm air" data-desc="Loud metallic compressor rattle at start-up with low cooling.">High Determinism (&ge;85%)</button>
+              <button type="button" class="chip symptom-chip" data-symptom="PCB burn smell & E1 error blink" data-desc="Indoor LED blinks E1 and outdoor unit trips MCB.">PCB / Error Triage</button>
+              <button type="button" class="chip symptom-chip" data-symptom="Unclear intermittent tripping" data-desc="Random shutdown once a day.">Indeterminate (&lt;50% → L3)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="diag-symptom">Reported Symptom *</label>
+            <input id="diag-symptom" class="form-control" type="text" placeholder="e.g., Compressor humming & weak cooling" required />
+          </div>
+          <div class="form-group">
+            <label for="diag-desc">Detailed Description *</label>
+            <input id="diag-desc" class="form-control" type="text" placeholder="Describe noise, LED error code, or cooling symptoms..." required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="diag-audio">10s Compressor Audio Recording (.wav/.mp3 optional)</label>
+            <input id="diag-audio" class="form-control" type="file" accept="audio/*" />
+          </div>
+          <div class="form-group">
+            <label for="diag-photo">Indoor Error LED / PCB Photo (.jpg/.png optional)</label>
+            <input id="diag-photo" class="form-control" type="file" accept="image/*" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Enqueue Async AI Triage Job</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">AI Triage Results, Confidence Gates &amp; Technician Allocation</div>
+      </div>
+      <div id="diag-requests-list" class="timeline"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>Kinetic OS</strong> · Full-Stack Exhibition Prototype (Flask + SQLite + Async AI Workers)</span>
+      <button id="reset-db-btn" type="button" class="btn btn-secondary btn-sm">Reset SQLite Seed Data</button>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

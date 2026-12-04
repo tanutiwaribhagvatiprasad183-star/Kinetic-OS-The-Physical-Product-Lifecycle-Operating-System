@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Product Passport &amp; Lifecycle · Kinetic OS</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="passport">
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
+        </span>
+        <span>Kinetic OS<span class="brand-sub">Physical Product Lifecycle OS</span></span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Toggle navigation">&#9776;</button>
+      <nav aria-label="Primary">
+        <ul id="nav-links" class="nav-links">
+          <li><a href="index.html">Architecture &amp; Tower</a></li>
+          <li><a href="register.html">1. OCR &amp; Register</a></li>
+          <li><a href="diagnostics.html">2. AI Triage &amp; Dispatch</a></li>
+          <li><a href="technician.html">3. Field Execution</a></li>
+          <li><a href="passport.html" class="active">4. Digital Passport</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header no-print">
+      <div>
+        <h1>Digital Product Passport (DPP) &amp; Lifecycle Phases 7–10</h1>
+        <p>Inspect append-only maintenance genealogy, verify SHA-256 tamper checksums, manage resale/recycling, and test DPDP Act 2023 erasure.</p>
+      </div>
+    </div>
+
+    <section class="card no-print" style="margin-bottom: 1.35rem;">
+      <div class="form-group">
+        <label for="dpp-asset-select">Select Registered Asset Passport</label>
+        <select id="dpp-asset-select" class="form-control"></select>
+      </div>
+    </section>
+
+    <section id="dpp-container" style="margin-bottom: 1.5rem;"></section>
+
+    <section class="card no-print">
+      <div class="card-header"><div class="card-title">Phase 8: DPP-Certified Resale Marketplace</div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Listing ID</th><th>Asset</th><th>Fair Value</th><th>Escrow Status</th><th>Passport</th></tr></thead>
+          <tbody id="resale-listings-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>Kinetic OS</strong> · Full-Stack Exhibition Prototype (Flask + SQLite + Async AI Workers)</span>
+      <button id="reset-db-btn" type="button" class="btn btn-secondary btn-sm">Reset SQLite Seed Data</button>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>
